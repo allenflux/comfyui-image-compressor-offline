@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-image-compressor-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI-Image-Compressor with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "2.1.1"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-image-compressor-offline"
+Upstream = "https://github.com/liuqianhonga/ComfyUI-Image-Compressor"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI-Image-Compressor (Offline)"
+Icon = ""
