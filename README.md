@@ -1,41 +1,90 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Image Compressor · 按指定格式和质量批量压缩图片"></h1>
+# Image Compressor
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/042-png-in-memory.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-压缩画布中的图像或整个目录的图片。先用单图节点对比缩放比例、输出格式与压缩质量，再把选定的参数用于批量处理。
+## 简介
 
-## 使用示例
+压缩画布中的图像或整个目录的图片。
 
-![读取待压缩图片 → 选择输出格式 → 调整质量与缩放比例 → 比较文件大小和细节](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 支持 PNG、WebP 与 JPEG 输出
+- 可调质量、压缩等级与缩放比例
+- 支持单图和目录批处理，返回压缩信息
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [🐟Image Compressor](#node-2) · `format`  
+  `PNG` · `WEBP` · `JPEG`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看全部 2 个节点及接线图](#ports)
+
+## 示例
+
+<details>
+<summary>对比图片压缩质量与文件大小</summary>
+
+先选一张具有代表性的图片，分别调整输出格式、质量和缩放比例。对比文件大小与细节保留情况后，将同一组设置用于整个目录。
+
+相关节点　[🐟Image Compressor](#node-2)
+
+![对比图片压缩质量与文件大小](docs-cn/art/workflow.svg)
+
+![🐟Image Compressor 接线图](docs-cn/art/node-002.svg)
+
+</details>
+
+<details>
+<summary>内存中压缩 PNG</summary>
+
+将图像缩小到原尺寸的 `50%`，按 `PNG` 压缩等级 `6` 处理，并关闭文件保存。
+
+示例节点　[🐟Image Compressor](#node-2)
+
+![内存中压缩 PNG](docs-cn/art/node-002.svg)
+
+</details>
+
+<details>
+<summary>对比单张与批量压缩的文件大小</summary>
+
+![对比单张与批量压缩的文件大小](workflow.png)
+
+</details>
+
+## ComfyUI 工作流
+
+[内存中压缩 PNG · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/042-png-in-memory.json)
+
+预览图尺寸应为 `48 × 32` 像素。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **2.1.5**　·　**2** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-image-compressor-offline@2.1.5 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **🐟Batch Image Compressor**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `🐟Image Compressor`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+<a name="ports"></a>
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [🐟Batch Image Compressor](#node-1) | `BatchImageCompressor` | 7 / 1 | `STRING` |
-| [🐟Image Compressor](#node-2) | `ImageCompressor` | 7 / 1 | `STRING` · `IMAGE` |
+## 参数与接线图
 
 <a name="node-1"></a>
 
-### 🐟Batch Image Compressor
+<details>
+<summary>🐟Batch Image Compressor</summary>
 
 工作流标识 `BatchImageCompressor`　·　菜单 `image`
 
@@ -55,9 +104,12 @@ comfy node install comfyui-image-compressor-offline@2.1.5 --mode local --no-deps
 
 可作为工作流执行终点。
 
+</details>
+
 <a name="node-2"></a>
 
-### 🐟Image Compressor
+<details>
+<summary>🐟Image Compressor</summary>
 
 工作流标识 `ImageCompressor`　·　菜单 `image`
 
@@ -78,13 +130,13 @@ comfy node install comfyui-image-compressor-offline@2.1.5 --mode local --no-deps
 
 可作为工作流执行终点。
 
-## 参考资料
+</details>
 
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+---
+
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
